@@ -66,12 +66,5 @@ for (n_top in cutoffs) {
     adj <- as.matrix(result$quantile_network)
     rownames(adj) <- colnames(adj) <- gene_names
     saveRDS(adj, file = paste0("data/adj_", joint_id, "_top", n_top, ".rds"))
-
-    g <- graph_from_adjacency_matrix(adj, mode = "undirected", diag = FALSE)
-    png(paste0("results/networks/net_", joint_id, "_top", n_top, ".png"), width = 1600, height = 1600, res = 200)
-    set.seed(FIT_SEED)
-    plot(g, layout = layout_with_fr(g), vertex.size = 3, vertex.label = NA,
-         edge.width = 0.6, main = paste0(joint_id, " (", paste(trio, collapse = "+"), ") - top ", n_top))
-    dev.off()
   }
 }

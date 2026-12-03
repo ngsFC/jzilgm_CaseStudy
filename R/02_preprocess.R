@@ -116,34 +116,7 @@ for (sid in sample_ids) {
 
 polarization_df <- bind_rows(polarization_list)
 
-polarization_summary <- polarization_df %>%
-  group_by(sample_id) %>%
-  summarise(
-    n_cells          = n(),
-    mean_m1_score    = mean(m1_score),
-    mean_m2_score    = mean(m2_score),
-    mean_diff        = mean(diff),
-    pct_M1_dominant  = mean(diff > 0) * 100,
-    pct_M2_dominant  = mean(diff < 0) * 100,
-    .groups = "drop"
-  )
-
-print(polarization_summary)
-write.csv(polarization_summary, "results/macrophage_polarization_summary.csv", row.names = FALSE)
-
 saveRDS(polarization_df, "data/polarization_df.rds")
-
-composition_table <- polarization_df %>%
-  group_by(sample_id) %>%
-  summarise(M1 = sum(diff > 0), M2 = sum(diff < 0), .groups = "drop")
-
-composition_mat <- as.matrix(composition_table[, c("M1", "M2")])
-rownames(composition_mat) <- composition_table$sample_id
-
-composition_chisq <- chisq.test(composition_mat)
-print(composition_chisq)
-
-saveRDS(composition_chisq, "results/macrophage_M1M2_composition_chisq.rds")
 
 # --- Gene ranking and top-N selection ---------------------------------------
 gene_means <- lapply(macrophage_data, function(x) rowMeans(x$norm))

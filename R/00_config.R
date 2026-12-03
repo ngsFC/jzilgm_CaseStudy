@@ -26,7 +26,6 @@ short    <- function(x) sub("SCPCS000", "P", x)
 read_adj <- function(id, n) readRDS(sprintf("data/adj_%s_top%d.rds", id, n))
 as_graph <- function(a) graph_from_adjacency_matrix(a, mode = "undirected", diag = FALSE)
 degree_of <- function(a) { a <- as.matrix(a) > 0; diag(a) <- FALSE; rowSums(a) }
-lognorm  <- function(m) log1p(m / rowSums(m) * 1e4)                   
 jaccard  <- function(a, b) length(intersect(a, b)) / length(union(a, b))
 
 louvain <- function(a) { set.seed(SEED); membership(cluster_louvain(as_graph(a))) }
@@ -53,5 +52,4 @@ label_modules <- function(memb, core_mac, core_trl) {
 
 # --- figure colours ------------------------------------------------------------------
 col_modules <- c("Translation/OXPHOS" = "#3b75af", "Macrophage identity" = "#e3812b")
-col_extra   <- c("#4f9a6b", "#8e6bb8", "#c4577a", "#8c8c3a", "#5bb3c4")
 col_heat    <- c(low = "#eef4fa", high = "#1a4f7a")
